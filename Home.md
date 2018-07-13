@@ -53,12 +53,12 @@ When you evaluate the run function, it outputs the label (as a string) correspon
 # Test a model
 The test function helps measuring a model's performance at the recognition task, given a dataset. To do so, for each sample given in input, it compares the actual class and predicted class. Counting the errors and the successes, an accuracy is output.  
 
-##Inputs 
+## Inputs 
 Plug the trained xmm object's _self_ output into the _model_ input of the test function.
 The Dataset input expects the exact same format as the dataset input of the xmm object : a list of labelled samples. 
 The dataset used for training can be used for testing by plugging in the dataset output of the xmm object. 
 
-##Outputs
+## Outputs
 The accuracy measure (between 0 and 1) is output by the function. 1 means the model has successfully classified every sample, 0 means it didn't predict the right class of any sample. 
 
 # Displaying testing results 
