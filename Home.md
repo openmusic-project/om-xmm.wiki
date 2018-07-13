@@ -1,6 +1,6 @@
 Welcome to the om-xmm wiki!
 
-OM-XMM is an external library for o7. It integrates a XMM object which allows users to train HHMM with a few samples of labelled data, and then use the trained model for classification. HHMM are fit for being trained on a few examples of temporal data. Any type of data can be used as an input, as long as it consists in a list of temporal descriptors (time series).
+OM-XMM is an external library for o7. It integrates a XMM object which allows users to train Hierarchical Hidden Markov Models (HHMM) with a few samples of labelled data, and then use the trained model for classification. HHMM are fit for being trained on a few examples of temporal data. Any type of data can be used as an input, as long as it consists in a list of temporal descriptors (time series).
 
 # The XMM object in OpenMusic
 Create a new XMM object by typing xmmobj in the new box editor.
@@ -11,13 +11,21 @@ The dataset entry is used to give some data for the model to train. The data for
 * A list of labelled samples.
 * Each labelled samples is a list of 2 elements : 
    * A list of "descriptors", each descriptor being a list of floats (corresponding to the time series), all of the same length
-   * A string containing the label of the class of the sample
+   * A string containing the label of the class of the sample (20 characters maximum)
 
-### Hidden States
+### States
+The states entry corresponds to the number of hidden states for the Hidden Markox Model. The default value is 10. The more complex the data is (e.g. more descriptors), the more hidden states will be needed.
 
 ### Gaussians
+XMM is a combination of Gaussian Mixture Models (GMM) and HHMM. That means the observed states of the HHMM are found using GMMs. Thus, the gaussians entry allows you to set the number of gaussians for the GMMs. The default value is set to 1. More gaussians might be needed to recognize complex and sparse data.
 
 ### Regularization
+The regularization entry corresponds to the two regularization coefficients (offsets added to the covariance matrices of the Gaussian distributions at each re-estimation in the algorithm):
+– Relative: offset relative to data-variance.
+– Absolute: minimum offset value.
+
+
+_Finding the right parameters for your model can be quite hard, but don't worry, tools are there to help you in that process (see the hyperparameter optimization section)._
 
 # Train a model
 
@@ -25,4 +33,5 @@ The dataset entry is used to give some data for the model to train. The data for
 
 # Test a model
 
-## Displaying testing results 
+#Hyperparamter optimization
+# Displaying testing results 
