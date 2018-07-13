@@ -59,8 +59,23 @@ The Dataset input expects the exact same format as the dataset input of the xmm 
 The dataset used for training can be used for testing by plugging in the dataset output of the xmm object. 
 
 ## Outputs
-The accuracy measure (between 0 and 1) is output by the function. 1 means the model has successfully classified every sample, 0 means it didn't predict the right class of any sample. 
+The accuracy measure (between 0 and 1) is output by the function when evaluated. 1 means the model has successfully classified every sample, 0 means it didn't predict the right class of any sample. 
 
 # Displaying testing results 
+To better understand the model's behaviour, the xmm object stores the errors and successes encountered throughout testing. The user can access these informations with two distinct functions. 
+Thus, the test function needs to be evaluated 
+For both of them, plug the tested xmm object's _self_ output into the _self_ input of the test function.
+
+## Get-errors
+Get-errors prints in the console the number of errors for each label to predict. 
+
+## Get-confusion-matrix
+This function outputs a 2d-array object containing the confusion matrix of the test. 
+Plug the output to the _self_ inputof a 2d-array object to display the matrix.
+The rows correspond to the actual classes, and the column the predicted classes. 
+Thus, 0.67 at "A"x"B" indicates that 67% of the samples of the "A" class were predicted as "B".
+The numbers on the right side of the matrix indicate the total number of samples of each class.
+ 
+
 
 # Hyperparamter optimization
