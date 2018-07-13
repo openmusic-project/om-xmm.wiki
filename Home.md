@@ -72,6 +72,7 @@ Get-errors prints in the console the number of errors for each label to predict.
 ## Get-confusion-matrix
 This function outputs a 2d-array object containing the confusion matrix of the test. 
 Plug the output to the _self_ inputof a 2d-array object to display the matrix.
+
 The rows correspond to the actual classes, and the column the predicted classes. 
 Thus, 0.67 at "A"x"B" indicates that 67% of the samples of the "A" class were predicted as "B".
 The numbers on the right side of the matrix indicate the total number of samples of each class.
