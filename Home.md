@@ -30,6 +30,11 @@ The regularization input corresponds to the two regularization coefficients (off
 
 _Finding the right parameters for your model can be quite hard, but don't worry, tools are there to help you in that process (see the hyperparameter optimization section)._
 
+##Outputs 
+The outputs of the XMM object correspond to the inputs. 
+
+The Dataset output can be used to test the model (see the Test a model section).
+
 # Train a model
 Evaluating the xmm object in your patch will train a model with the data and parameters set at the inputs. 
 Training can take a while if there is a big amount of data or if the number of hidden states is high.
@@ -37,9 +42,12 @@ Training can take a while if there is a big amount of data or if the number of h
 See in the console when the model is done training. 
 
 # Run a model
-Once your model is trained, you can use it to classify new unlabelled data. 
-For that purpose, create a box _run_ in your patch, and plug the xmm object's _self_ output into the _model_ input of the run function.
-The data input expects the same format as in the samples for training, without the label (list of descriptors). The number of descriptors (first dimension of the matrix) must be the same as in the training. 
+Once your model is trained, you can use it to classify new unlabelled data, using the run function. 
+
+##Inputs
+plug the xmm object's _self_ output into the _model_ input of the run function.
+The data input expects the same format as in the samples for training, without the label (only the list of descriptors). The number of descriptors (first dimension of the matrix) must be the same as in the training. 
+
 
 
 # Test a model
