@@ -10,7 +10,7 @@ Create a new XMM object by typing xmmobj in the new box editor.
 The dataset entry is used to give some data for the model to train. The data format must be as follow : 
 * A list of labelled samples.
 * Each labelled samples is a list of 2 elements : 
-   * A list of "descriptors", each descriptor being a time series, all of the same length
+   * A list of "descriptors", each descriptor being a list of floats (corresponding to the time series), all of the same length
    * A string containing the label of the class of the sample
 
 ### Hidden States
