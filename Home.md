@@ -10,8 +10,10 @@ Create a new XMM object by typing xmmobj in the new box editor.
 The dataset input is used to give some data for the model to train. The data format must be as follow : 
 * A list of labelled samples.
 * Each labelled samples is a list of 2 elements : 
-   * A list of "descriptors", each descriptor being a list of floats (corresponding to the time series), all of the same length
-   * A string containing the label of the class of the sample (20 characters maximum)
+   * A list of **descriptors**, each descriptor being a list of floats (corresponding to the time series)
+   * A string containing the **label** of the class of the sample (20 characters maximum)
+
+The descriptors can be seen as a matrix, with the descriptor id as first dimension, and time as second dimension. Throughout the samples used for training, the number of descriptors (first dimension) must stay the same. Their size time wise (second dimension) can vary from one sample to another, but descriptors within one sample need to have the same length.  
 
 ### States
 The states input corresponds to the number of hidden states for the Hidden Markox Model. The default value is 10. The more complex the data is (e.g. more descriptors), the more hidden states will be needed.
@@ -35,6 +37,10 @@ Training can take a while if there is a big amount of data or if the number of h
 See in the console when the model is done training. 
 
 # Run a model
+Once your model is trained, you can use it to classify new unlabelled data. 
+For that purpose, create a box _run_ in your patch, and plug the xmm object's _self_ output into the _model_ input of the run function.
+The data input expects the same format as in the samples for training, without the label (list of descriptors). The number of descriptors (first dimension of the matrix) must be the same as in the training. 
+
 
 # Test a model
 
