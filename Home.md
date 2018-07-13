@@ -5,22 +5,23 @@ OM-XMM is an external library for o7. It integrates a XMM object which allows us
 # The XMM object in OpenMusic
 Create a new XMM object by typing xmmobj in the new box editor.
 
-## Entries : 
+## Inputs : 
 ### Dataset :
-The dataset entry is used to give some data for the model to train. The data format must be as follow : 
+The dataset input is used to give some data for the model to train. The data format must be as follow : 
 * A list of labelled samples.
 * Each labelled samples is a list of 2 elements : 
    * A list of "descriptors", each descriptor being a list of floats (corresponding to the time series), all of the same length
    * A string containing the label of the class of the sample (20 characters maximum)
 
 ### States
-The states entry corresponds to the number of hidden states for the Hidden Markox Model. The default value is 10. The more complex the data is (e.g. more descriptors), the more hidden states will be needed.
+The states input corresponds to the number of hidden states for the Hidden Markox Model. The default value is 10. The more complex the data is (e.g. more descriptors), the more hidden states will be needed.
 
 ### Gaussians
-XMM is a combination of Gaussian Mixture Models (GMM) and HHMM. That means the observed states of the HHMM are found using GMMs. Thus, the gaussians entry allows you to set the number of gaussians for the GMMs. The default value is set to 1. More gaussians might be needed to recognize complex and sparse data.
+XMM is a combination of Gaussian Mixture Models (GMM) and HHMM. That means the observed states of the HHMM are found using GMMs. 
+Thus, the gaussians input allows you to set the number of gaussians for the GMMs. The default value is set to 1. More gaussians might be needed to recognize complex and sparse data.
 
 ### Regularization
-The regularization entry corresponds to the two regularization coefficients (offsets added to the covariance matrices of the Gaussian distributions at each re-estimation in the algorithm):
+The regularization input corresponds to the two regularization coefficients (offsets added to the covariance matrices of the Gaussian distributions at each re-estimation in the algorithm):
 – Relative: offset relative to data-variance.
 – Absolute: minimum offset value.
 
@@ -28,6 +29,9 @@ The regularization entry corresponds to the two regularization coefficients (off
 _Finding the right parameters for your model can be quite hard, but don't worry, tools are there to help you in that process (see the hyperparameter optimization section)._
 
 # Train a model
+Evaluating the xmm object in your patch will train a model with the data and parameters set at the inputs. 
+Training can take a while if there is a big amount of data or if the number of hidden states is high.
+See in the console when the model is done training. 
 
 # Run a model
 
