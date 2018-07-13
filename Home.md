@@ -31,11 +31,12 @@ _Finding the right parameters for your model can be quite hard, but don't worry,
 # Train a model
 Evaluating the xmm object in your patch will train a model with the data and parameters set at the inputs. 
 Training can take a while if there is a big amount of data or if the number of hidden states is high.
+
 See in the console when the model is done training. 
 
 # Run a model
 
 # Test a model
 
-#Hyperparamter optimization
+# Hyperparamter optimization
 # Displaying testing results 
