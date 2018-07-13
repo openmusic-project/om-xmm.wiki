@@ -30,9 +30,8 @@ The regularization input corresponds to the two regularization coefficients (off
 
 _Finding the right parameters for your model can be quite hard, but don't worry, tools are there to help you in that process (see the hyperparameter optimization section)._
 
-##Outputs 
+## Outputs 
 The outputs of the XMM object correspond to the inputs. 
-
 The Dataset output can be used to test the model (see the Test a model section).
 
 # Train a model
