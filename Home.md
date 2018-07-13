@@ -41,15 +41,26 @@ Training can take a while if there is a big amount of data or if the number of h
 See in the console when the model is done training. 
 
 # Run a model
-Once your model is trained, you can use it to classify new unlabelled data, using the run function. 
+Once your model is trained, you can use it to classify new unlabelled data, using the run function. Block the xmm box to avoid retraining at each prediction. 
 
-##Inputs
-plug the xmm object's _self_ output into the _model_ input of the run function.
+## Inputs
+Plug the trained xmm object's _self_ output into the _model_ input of the run function.
 The data input expects the same format as in the samples for training, without the label (only the list of descriptors). The number of descriptors (first dimension of the matrix) must be the same as in the training. 
 
-
+## Output
+When you evaluate the run function, it outputs the label (as a string) corresponding to the likeliest class for the data in input.
 
 # Test a model
+The test function helps measuring a model's performance at the recognition task, given a dataset. To do so, for each sample given in input, it compares the actual class and predicted class. Counting the errors and the successes, an accuracy is output.  
+
+##Inputs 
+Plug the trained xmm object's _self_ output into the _model_ input of the test function.
+The Dataset input expects the exact same format as the dataset input of the xmm object : a list of labelled samples. 
+The dataset used for training can be used for testing by plugging in the dataset output of the xmm object. 
+
+##Outputs
+The accuracy measure (between 0 and 1) is output by the function. 1 means the model has successfully classified every sample, 0 means it didn't predict the right class of any sample. 
+
+# Displaying testing results 
 
 # Hyperparamter optimization
-# Displaying testing results 
