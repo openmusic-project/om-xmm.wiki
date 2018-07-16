@@ -13,7 +13,7 @@ The dataset input is used to give some data for the model to train. The data for
    * A list of **descriptors**, each descriptor being a list of floats (corresponding to the time series)
    * A string containing the **label** of the class of the sample (20 characters maximum)
 
-The descriptors can be seen as a matrix, with the descriptor id as first dimension, and time as second dimension. Throughout the samples used for training, the number of descriptors (first dimension) must stay the same. Their size time wise (second dimension) can vary from one sample to another, but descriptors within one sample need to have the same length.  
+The descriptors can be seen as a matrix, with the descriptor id as first dimension, and time as second dimension. Throughout the samples used for training, the number of descriptors (first dimension) must stay the same. However, their size time wise (second dimension) can vary from one sample to another, but descriptors within one sample need to have the same length.  
 
 ### States
 The states input corresponds to the number of hidden states for the Hidden Markox Model. The default value is 10. The more complex the data is (e.g. more descriptors), the more hidden states will be needed.
