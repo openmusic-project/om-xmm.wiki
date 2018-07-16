@@ -107,5 +107,5 @@ You can then create a **gene-algo** box, that will take as inputs :
 
 You can then evaluate the gene-algo box and see how the algorithm evolves in the console.
 
-To better understand the use of the genetic algorithm, please see the gene-algo.opat in the example patches.
+To better understand the use of the genetic algorithm, please see the gene-algo.opat in the o7-patches.
 
