@@ -6,7 +6,7 @@ OM-XMM is an external library for o7. It integrates a XMM object which allows us
 Create a new XMM object by typing xmmobj in the new box editor.
 
 ## Inputs : 
-### Dataset :
+### Dataset : (list)
 The dataset input is used to give some data for the model to train. The data format must be as follow : 
 * A list of labelled samples.
 * Each labelled samples is a list of 2 elements : 
@@ -15,27 +15,27 @@ The dataset input is used to give some data for the model to train. The data for
 
 The descriptors can be seen as a matrix, with the descriptor id as first dimension, and time as second dimension. Throughout the samples used for training, the number of descriptors (first dimension) must stay the same. However, their size time wise (second dimension) can vary from one sample to another, but descriptors within one sample need to have the same length.  
 
-### States
+### States : (integer)
 The states input corresponds to the number of hidden states for the Hidden Markox Model. The default value is 10. The more complex the data is (e.g. more descriptors), the more hidden states will be needed.
 
-### Gaussians
+### Gaussians : (integer)
 XMM is a combination of Gaussian Mixture Models (GMM) and HHMM. That means the observed states of the HHMM are found using GMMs. 
 Thus, the gaussians input allows you to set the number of gaussians for the GMMs. The default value is set to 1. More gaussians might be needed to recognize complex and sparse data.
 
-### Regularization
-The regularization input corresponds to the two regularization coefficients (offsets added to the covariance matrices of the Gaussian distributions at each re-estimation in the algorithm):
-– Relative: offset relative to data-variance.
-– Absolute: minimum offset value.
+### Regularization : (list)
+The regularization input corresponds to the regularization coefficients (offsets added to the covariance matrices of the Gaussian distributions at each re-estimation in the algorithm). It consists in two values : 
+– Relative regularization: offset relative to data-variance.
+– Absolute rgularization: minimum offset value.
+With that same order, the regularization input expects a list of 2 floats between 0 and 1 (excluded). Default value is set to (0.05 0.01)
 
-
-_Finding the right parameters for your model can be quite hard, but don't worry, tools are there to help you in that process (see the hyperparameter optimization section)._
+_Finding the right parameters for your model can be quite hard and confusing, but don't worry, tools are there to help you in that process (see the hyperparameter optimization section)._
 
 ## Outputs 
 The outputs of the XMM object correspond to the inputs. 
 The Dataset output can be used to test the model (see the Test a model section).
 
 # Train a model
-Evaluating the xmm object in your patch will train a model with the data and parameters set at the inputs. 
+Evaluating the xmm object in your patch will train a HHMM model with the data and parameters set at the inputs. 
 Training can take a while if there is a big amount of data or if the number of hidden states is high.
 
 See in the console when the model is done training. 
@@ -45,7 +45,7 @@ Once your model is trained, you can use it to classify new unlabelled data, usin
 
 ## Inputs
 Plug the trained xmm object's _self_ output into the _model_ input of the run function.
-The data input expects the same format as in the samples for training, without the label (only the list of descriptors). The number of descriptors (first dimension of the matrix) must be the same as in the training. 
+The data input expects the same format as in the samples for training (dataset input), without the label (only the list of descriptors). The number of descriptors (first dimension of the matrix) must be the same as in the training. 
 
 ## Output
 When you evaluate the run function, it outputs the label (as a string) corresponding to the likeliest class for the data in input.
