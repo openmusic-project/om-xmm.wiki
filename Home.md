@@ -109,3 +109,4 @@ You can then evaluate the gene-algo box and see how the algorithm evolves in the
 
 To better understand the use of the genetic algorithm, please see the gene-algo.opat in the o7-patches.
 
+![](images/exemple-captue-CBMI.png)
