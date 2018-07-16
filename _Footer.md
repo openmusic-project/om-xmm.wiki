@@ -1,1 +1,1 @@
-If any question or remark on the OM-XMM library, don't hesistate sending an email to **best@ircam.fr **.
+If any question or remark on the OM-XMM library, don't hesistate sending an email to best@ircam.fr .
