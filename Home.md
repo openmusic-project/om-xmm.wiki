@@ -62,21 +62,48 @@ The dataset used for training can be used for testing by plugging in the dataset
 The accuracy measure (between 0 and 1) is output by the function when evaluated. 1 means the model has successfully classified every sample, 0 means it didn't predict the right class of any sample. 
 
 # Displaying testing results 
-To better understand the model's behaviour, the xmm object stores the errors and successes encountered throughout testing. The user can access these informations with two distinct functions. 
-Thus, the test function needs to be evaluated 
-For both of them, plug the tested xmm object's _self_ output into the _self_ input of the test function.
+To better understand the model's behaviour, the xmm object stores the errors and successes encountered throughout testing. The user can access these informations with two distinct functions, after the test function has been evaluated. 
+For both of them, plug the tested xmm object's _self_ output into the _self_ input.
 
 ## Get-errors
 Get-errors prints in the console the number of errors for each label to predict. 
 
 ## Get-confusion-matrix
 This function outputs a 2d-array object containing the confusion matrix of the test. 
-Plug the output to the _self_ inputof a 2d-array object to display the matrix.
+Plug its output to the _self_ input of a 2d-array object to display the matrix.
 
 The rows correspond to the actual classes, and the column the predicted classes. 
-Thus, 0.67 at "A"x"B" indicates that 67% of the samples of the "A" class were predicted as "B".
-The numbers on the right side of the matrix indicate the total number of samples of each class.
- 
+Thus, 0.17 at "A"x"B" indicates that 17% of the samples of the "A" class were classified as "B".
+The numbers on the right column of the matrix indicate the total number of samples for each class.
 
 
 # Hyperparamter optimization
+To improve one model's accuracy, the hyperparameters (descriptors, hidden states, gaussians, regularization) need to be tuned. But the amount of possibilities is udge, and training and testing models can take time. To help automatize this process, a genetic algorithm function has been implemented. It consists in a directed search towards the improvement of the accuracy of the model. 
+To use this tool, you first need to create a patch that takes a hyperparameter set in input, trains and tests the model accordingly, and outputs the accuracies of testing. 
+
+## Input format
+The hyperparameter set format needs to be a list of 5 elements : 
+* Pipo module for eventual IAE extraction
+* Set of descriptors to keep (the function posn-match can be used to select several lists out of a matrix).
+* The number of hidden states
+* The number of gaussians 
+* The regularization values
+
+For example, this hyperparameter set **("descr" (0 1 4 7) 15 2 (0.5 0.06))** specifies : 
+* The "descr" pipo module is used for the IAE extraction (outputs a matrix of 9 common descriptors)
+* The descriptors 0, 1, 4, and 7 will be kept
+* The model is trained with 15 hidden states, 2 gaussians per state, and 0.5 / 0.06 for relative / absolute regularization. 
+
+## Output format
+The output needs to be a list of two elements : 
+* the hyperparameter set (same format as in input)  
+* a list of two accuracies (usually testing set accuracy and training set accuracies, the genetic algorithm will vary the hyperparameter sets to increase the first accuracy).
+
+Once your patch is set for those input and output formats, include it in a new patch as a lambda function. 
+You can then create a **gene-algo** box, that will take as inputs : 
+* FUN : your lambda patch 
+* FIRSTPARAMS : a list a hyperparameter sets to start with
+* DESCNUM : The total number of descriptors (for the "descr" pipo module for example, it is 9)
+
+You can then evaluate the gene-algo box and see how the algorithm evolves in the console.
+
