@@ -18,7 +18,7 @@ For example, this hyperparameter set **("descr" (0 1 4 7) 15 2 (0.5 0.06))** spe
 ## Output format
 The output needs to be a list of two elements : 
 * the hyperparameter set (same format as in input)  
-* a list of two accuracies (usually testing set accuracy and training set accuracies, the genetic algorithm will vary the hyperparameter sets to increase the first accuracy).
+* a list of two accuracies (usually testing set accuracy and training set accuracies, the genetic algorithm will vary the hyperparameter sets to increase the first accuracy in the list).
 
 ![](images/train-test.png)
 
