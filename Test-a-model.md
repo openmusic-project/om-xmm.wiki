@@ -12,7 +12,8 @@ The accuracy measure (between 0 and 1) is output by the function when evaluated.
 To better understand the model's behaviour, the xmm object stores the errors and successes encountered throughout testing. The user can access these informations with two distinct functions, after the test function has been evaluated. 
 For both of them, plug the tested xmm object's _self_ output into the _self_ input.
 
-![Use of the get-confusion-matrix and get-errors](images/tests.png)
+_Use get-errors and get-confusion-matrix to display your tests' detailled results_
+![](images/tests.png)
 
 ## Get-errors
 Get-errors prints in the console the number of errors for each label to predict. 
