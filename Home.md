@@ -15,7 +15,7 @@ The dataset input is used to give some data for the model to train. The data for
 
 The descriptors can be seen as a matrix, with the descriptor id as first dimension, and time as second dimension. Throughout the samples used for training, the number of descriptors (first dimension) must stay the same. However, their size time wise (second dimension) can vary from one sample to another, but descriptors within one sample need to have the same length.  
 
-_Here is an example of how to format data for one sample, having an IAE object as input, a list describing the sample (t1 t2 label), and certain descriptors to keep_
+_Here is an example of how to format data for one sample, having in input an IAE object, a list describing the sample (t1 t2 label), and a list of descriptors to keep_
 ![](images/extrdescr.png)
 
 ### States : (integer)
