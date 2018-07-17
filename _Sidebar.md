@@ -1,4 +1,4 @@
-** [Home](https://github.com/openmusic-project/om-xmm/wiki/) **
+****[Home](https://github.com/openmusic-project/om-xmm/wiki/)****
 
 **[Training and Running](https://github.com/openmusic-project/om-xmm/wiki/Training-and-running)**
 
