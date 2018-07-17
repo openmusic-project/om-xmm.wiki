@@ -20,7 +20,7 @@ The output needs to be a list of two elements :
 * the hyperparameter set (same format as in input)  
 * a list of two accuracies (usually testing set accuracy and training set accuracies, the genetic algorithm will vary the hyperparameter sets to increase the first accuracy in the list).
 
-_Example of patch to build to use the genetic algorithm_
+[Example of patch to build to use the genetic algorithm](https://github.com/openmusic-project/om-xmm/blob/master/patches-om7/train-test-demo.opat)
 ![](images/train-test.png)
 
 Once your patch is set for those input and output formats, include it in a new patch as a lambda function. 
