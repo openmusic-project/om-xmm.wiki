@@ -1,0 +1,19 @@
+
+# Train a model
+Evaluating the xmm object in your patch will train a HHMM model with the data and parameters set at the inputs. 
+Training can take a while if there is a big amount of data or if the number of hidden states is high.
+
+See in the console when the model is done training. 
+
+[Example patch of training a model from a wav file ](https://github.com/openmusic-project/om-xmm/blob/master/patches-om7/train-from-wav.opat)
+![](images/train-from-wav.png)
+
+# Run a model
+Once your model is trained, you can use it to classify new unlabelled data, using the run function. Block the xmm box to avoid retraining at each prediction. 
+
+## Inputs
+Plug the trained xmm object's _self_ output into the _model_ input of the run function.
+The data input expects the same format as in the samples for training (dataset input), without the label (only the list of descriptors). The number of descriptors (first dimension of the matrix) must be the same as in the training. 
+
+## Output
+When you evaluate the run function, it outputs the label (as a string) corresponding to the likeliest class for the data in input.
