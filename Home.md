@@ -15,6 +15,9 @@ The dataset input is used to give some data for the model to train. The data for
 
 The descriptors can be seen as a matrix, with the descriptor id as first dimension, and time as second dimension. Throughout the samples used for training, the number of descriptors (first dimension) must stay the same. However, their size time wise (second dimension) can vary from one sample to another, but descriptors within one sample need to have the same length.  
 
+_Here is an example of how to format data for one sample, having in input an IAE object, a list describing the sample (t1 t2 label), and a list of descriptors to keep_
+![](images/extrdescr.png)
+
 ### States : (integer)
 The states input corresponds to the number of hidden states for the Hidden Markox Model. The default value is 10. The more complex the data is (e.g. more descriptors), the more hidden states will be needed.
 
@@ -41,7 +44,6 @@ Training can take a while if there is a big amount of data or if the number of h
 See in the console when the model is done training. 
 
 [Example patch of training a model from a wav file ](https://github.com/openmusic-project/om-xmm/blob/master/patches-om7/train-from-wav.opat)
-
 ![](images/train-from-wav.png)
 
 # Run a model
