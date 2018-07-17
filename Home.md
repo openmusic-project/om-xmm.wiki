@@ -40,6 +40,10 @@ Training can take a while if there is a big amount of data or if the number of h
 
 See in the console when the model is done training. 
 
+[Example patch of training a model from a wav file ](https://github.com/openmusic-project/om-xmm/blob/master/patches-om7/train-from-wav.opat)
+
+![](images/train from wav.png)
+
 # Run a model
 Once your model is trained, you can use it to classify new unlabelled data, using the run function. Block the xmm box to avoid retraining at each prediction. 
 
