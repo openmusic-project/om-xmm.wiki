@@ -20,9 +20,8 @@ The output needs to be a list of two elements :
 * the hyperparameter set (same format as in input)  
 * a list of two accuracies (usually testing set accuracy and training set accuracies, the genetic algorithm will vary the hyperparameter sets to increase the first accuracy in the list).
 
-![](images/train-test.png)
-
 _Example of patch to build for using the genetic algorithm_
+![](images/train-test.png)
 
 Once your patch is set for those input and output formats, include it in a new patch as a lambda function. 
 You can then create a **gene-algo** box, that will take as inputs : 
