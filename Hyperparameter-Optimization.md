@@ -18,8 +18,9 @@ For example, this hyperparameter set **("descr" (0 1 4 7) 15 2 (0.5 0.06))** spe
 ## Output format
 The output needs to be a list of two elements : 
 * the hyperparameter set (same format as in input)  
-* a list of two accuracies (usually testing set accuracy and training set accuracies, the genetic algorithm will vary the hyperparameter sets to increase the first accuracy).
+* a list of two accuracies (usually testing set accuracy and training set accuracies, the genetic algorithm will vary the hyperparameter sets to increase the first accuracy in the list).
 
+[Example of patch to build to use the genetic algorithm](https://github.com/openmusic-project/om-xmm/blob/master/patches-om7/train-test-demo.opat)
 ![](images/train-test.png)
 
 Once your patch is set for those input and output formats, include it in a new patch as a lambda function. 
@@ -27,6 +28,9 @@ You can then create a **gene-algo** box, that will take as inputs :
 * FUN : your lambda patch 
 * FIRSTPARAMS : a list a hyperparameter sets to start with
 * DESCNUM : The total number of descriptors (for the "descr" pipo module for example, it is 9)
+
+[Example of genetic algorithm patch](https://github.com/openmusic-project/om-xmm/blob/master/patches-om7/gene-algo.opat)
+![](images/gene-algo.png)
 
 You can then evaluate the gene-algo box and see how the algorithm evolves in the console.
 
