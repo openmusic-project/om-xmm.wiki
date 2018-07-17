@@ -1,3 +1,4 @@
+
 To improve one model's accuracy, the hyperparameters (descriptors, hidden states, gaussians, regularization) need to be tuned. But the amount of possibilities is udge, and training and testing models can take time. To help automatize this process, a genetic algorithm function has been implemented. It consists in a directed search towards the improvement of the accuracy of the model. 
 To use this tool, you first need to create a patch that takes a hyperparameter set in input, trains and tests the model accordingly, and outputs the accuracies of testing. 
 
@@ -18,6 +19,8 @@ For example, this hyperparameter set **("descr" (0 1 4 7) 15 2 (0.5 0.06))** spe
 The output needs to be a list of two elements : 
 * the hyperparameter set (same format as in input)  
 * a list of two accuracies (usually testing set accuracy and training set accuracies, the genetic algorithm will vary the hyperparameter sets to increase the first accuracy).
+
+![](images/train-test.png)
 
 Once your patch is set for those input and output formats, include it in a new patch as a lambda function. 
 You can then create a **gene-algo** box, that will take as inputs : 

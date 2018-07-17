@@ -76,4 +76,3 @@ The rows correspond to the actual classes, and the column the predicted classes.
 Thus, 0.17 at "A"x"B" indicates that 17% of the samples of the "A" class were classified as "B".
 The numbers on the right column of the matrix indicate the total number of samples for each class.
 
-![](images/exemple-captue-CBMI.png)
