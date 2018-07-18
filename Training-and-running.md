@@ -17,3 +17,16 @@ The data input expects the same format as in the samples for training (dataset i
 
 ## Output
 When you evaluate the run function, it outputs the label (as a string) corresponding to the likeliest class for the data in input.
+
+#Export / Import JSON files
+
+If you'd like to share or reuse a trained model you are satisfied with, you can export it to a JSON file, using the `export-json` function. 
+
+This function takes a trained model and a path as inputs. 
+
+You can then import your model to any other patch using the `import-json` function, specifying a path and pluging in an empty xmmobj. 
+
+Keep in mind that your data to be classified must have the same dimensions as the training data!
+
+
+
