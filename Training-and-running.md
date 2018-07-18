@@ -9,7 +9,7 @@ See in the console when the model is done training.
 ![](images/train-from-wav.png)
 
 # Run a model
-Once your model is trained, you can use it to classify new unlabelled data, using the run function. Block the xmm box to avoid retraining at each prediction. 
+Once your model is trained, you can use it to classify new unlabelled data, using the `run` function. Block the xmm box to avoid retraining at each prediction. 
 
 ## Inputs
 Plug the trained xmm object's _self_ output into the _model_ input of the run function.
