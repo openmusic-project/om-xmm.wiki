@@ -18,7 +18,7 @@ The data input expects the same format as in the samples for training (dataset i
 ## Output
 When you evaluate the run function, it outputs the label (as a string) corresponding to the likeliest class for the data in input.
 
-#Export / Import JSON files
+# Export / Import JSON files
 
 If you'd like to share or reuse a trained model you are satisfied with, you can export it to a JSON file, using the `export-json` function. 
 
