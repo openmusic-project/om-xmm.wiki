@@ -19,7 +19,7 @@ _Use `get-errors` and `get-confusion-matrix` to display your tests' detailled re
 `Get-errors` prints in the console the number of errors for each label to predict. 
 
 ## Get-confusion-matrix
-This function outputs a 2d-array object containing the confusion matrix of the test. 
+Th `get-confusion-matrix` function outputs a 2d-array object containing the confusion matrix of the test. 
 Plug its output to the _self_ input of a 2d-array object to display the matrix.
 
 The rows correspond to the actual classes, and the column the predicted classes. 
