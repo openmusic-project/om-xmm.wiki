@@ -10,6 +10,7 @@ See in the console when the model is done training.
 
 # Run a model
 Once your model is trained, you can use it to classify new unlabelled data, using the `run` function. Block the xmm box to avoid retraining at each prediction. 
+The HHMM takes account of the past states and results to classify observations. Set the `reset` option to 0 if you want to keep the past states of your model, or 1 (default) to reset the model to original state.
 
 ## Inputs
 Plug the trained xmm object's _self_ output into the _model_ input of the run function.
