@@ -31,6 +31,9 @@ The regularization input corresponds to the regularization coefficients (offsets
 – Absolute rgularization: minimum offset value.
 With that same order, the regularization input expects a list of 2 floats between 0 and 1 (excluded). Default value is set to (0.05 0.01)
 
+### Normalize-data
+This option allows to normalize your dataset before training and running your model. The means and standard deviation will be computed for each time series, then a standard score normalization is applied to the training data as well as the data input for classification (running).
+
 _Finding the right parameters for your model can be quite hard and confusing, but don't worry, tools are there to help you in that process (see the hyperparameter optimization section)._
 
 ## Outputs 
