@@ -1,6 +1,6 @@
 
 # Train a model
-Evaluating the xmm object in your patch will train a HHMM model with the data and parameters set at the inputs. 
+Evaluating the xmm-model object in your patch will train a HHMM model with the data and parameters set at the inputs. 
 Training can take a while if there is a big amount of data or if the number of hidden states is high.
 
 See in the console when the model is done training. 
@@ -9,7 +9,7 @@ See in the console when the model is done training.
 ![](images/train-from-wav.png)
 
 # Run a model
-Once your model is trained, you can use it to classify new unlabelled data, using the `run` function. Block the xmm box to avoid retraining at each prediction. 
+Once your model is trained, you can use it to classify new unlabelled data, using the `run-model` function. Block the xmm box to avoid retraining at each prediction. 
 
 The HHMM takes account of the past states and results to classify observations. Set the `reset` option to 0 if you want to keep the past states of your model, or 1 (default) to reset the model to original state.
 
