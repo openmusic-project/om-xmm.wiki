@@ -28,7 +28,7 @@ You can then create a **gene-algo** box, that will take as inputs :
 * FUN : your lambda patch 
 * FIRSTPARAMS : a list a hyperparameter sets to start with
 * DESCNUM : The total number of descriptors (for the "descr" pipo module for example, it is 9)
-* Numchildren : the number of times each hyperparameter 
+* Optionally Numchildren : the number of hyperparameter sets created per "parent" at each iteration (default is 4)
 
 [Example of genetic algorithm patch](https://github.com/openmusic-project/om-xmm/blob/master/patches-om7/gene-algo.opat)
 ![](images/gene-algo.png)
