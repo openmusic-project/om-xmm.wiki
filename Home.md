@@ -19,7 +19,7 @@ _Here is an example of how to format data for one sample, having in input an IAE
 ![](images/extrdescr.png)
 
 ### States : (integer)
-The states input corresponds to the number of hidden states for the Hidden Markox Model. The default value is 10. The more complex the data is (e.g. more descriptors), the more hidden states will be needed.
+The states input corresponds to the number of hidden states for the Hidden Markov Model. The default value is 10. The more complex the data is (e.g. more descriptors), the more hidden states will be needed.
 
 ### Gaussians : (integer)
 XMM is a combination of Gaussian Mixture Models (GMM) and HHMM. That means the observed states of the HHMM are found using GMMs. 
@@ -28,14 +28,16 @@ Thus, the gaussians input allows you to set the number of gaussians for the GMMs
 ### Regularization : (list)
 The regularization input corresponds to the regularization coefficients (offsets added to the covariance matrices of the Gaussian distributions at each re-estimation in the algorithm). It consists in two values : 
 – Relative regularization: offset relative to data-variance.
-– Absolute rgularization: minimum offset value.
-With that same order, the regularization input expects a list of 2 floats between 0 and 1 (excluded). Default value is set to (0.05 0.01)
+– Absolute regularization: minimum offset value.
+With that same order, the regularization input expects a list of 2 floats between 0 and 1 (excluded). 
+Default value is set to (0.05 0.01)
 
 ### Normalize-data
-This option allows to normalize your dataset before training and running your model. The means and standard deviation will be computed for each time series, then a standard score normalization is applied to the training data as well as the data input for classification (running).
+This option allows to normalize your dataset before training and running your model. The means and standard deviation of the dataset is computed, then a standard score normalization is applied to the training data as well as the data input for classification (running).
 
 _Finding the right parameters for your model can be quite hard and confusing, but don't worry, tools are there to help you in that process (see the hyperparameter optimization section)._
 
 ## Outputs 
 The outputs of the XMM object correspond to the inputs. 
+The self output can be used to run and test the model. 
 The Dataset output can be used to test the model (see the Test a model section).
