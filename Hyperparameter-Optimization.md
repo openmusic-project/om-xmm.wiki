@@ -4,8 +4,8 @@ To use this tool, you first need to create a patch that takes a hyperparameter s
 
 ## Input format
 The hyperparameter set format needs to be a list of 5 elements : 
-* Pipo module for eventual IAE extraction
-* Set of descriptors to keep (the function posn-match can be used to select several lists out of a matrix).
+* The Pipo module for eventual IAE extraction
+* The set of descriptors to keep (the function posn-match can be used to select several lists out of a matrix).
 * The number of hidden states
 * The number of gaussians 
 * The regularization values
@@ -17,7 +17,7 @@ For example, this hyperparameter set **("descr" (0 1 4 7) 15 2 (0.5 0.06))** spe
 
 ## Output format
 The output needs to be a list of two elements : 
-* the hyperparameter set (same format as in input)  
+* the hyperparameter set (same as in input)  
 * a list of two accuracies (usually testing set accuracy and training set accuracies, the genetic algorithm will vary the hyperparameter sets to increase the first accuracy in the list).
 
 [Example of patch to build to use the genetic algorithm](https://github.com/openmusic-project/om-xmm/blob/master/patches-om7/train-test-demo.opat)
@@ -28,10 +28,11 @@ You can then create a **gene-algo** box, that will take as inputs :
 * FUN : your lambda patch 
 * FIRSTPARAMS : a list a hyperparameter sets to start with
 * DESCNUM : The total number of descriptors (for the "descr" pipo module for example, it is 9)
+* Numchildren : the number of times each hyperparameter 
 
 [Example of genetic algorithm patch](https://github.com/openmusic-project/om-xmm/blob/master/patches-om7/gene-algo.opat)
 ![](images/gene-algo.png)
 
 You can then evaluate the gene-algo box and see how the algorithm evolves in the console.
 
-To better understand the use of the genetic algorithm, please see the gene-algo.opat in the o7-patches.
+To better understand the use of the genetic algorithm, please see the [gene-algo.opat](https://github.com/openmusic-project/om-xmm/blob/master/patches-om7/gene-algo.opat) patch.
