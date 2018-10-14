@@ -1,6 +1,6 @@
 Welcome to the om-xmm wiki!
 
-OM-XMM is an external library for o7. It integrates a XMM object which allows users to train Hierarchical Hidden Markov Models (HHMM) with a few samples of labelled data, and then use the trained model for classification. HHMM are fit for being trained on a few examples of temporal data. Any type of data can be used as an input, as long as it consists in a list of temporal descriptors (time series).
+OM-XMM is an external library for OM. It integrates a XMM object which allows users to train Hierarchical Hidden Markov Models (HHMM) with a few samples of labelled data, and then use the trained model for classification. HHMM are fit for being trained on a few examples of temporal data. Any type of data can be used as an input, as long as it consists in a list of temporal descriptors (time series).
 
 # The XMM object in OpenMusic
 Create a new XMM object by typing `xmm-model` in the new box editor.
